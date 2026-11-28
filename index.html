@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terp's Warband: World of Warcraft Forever notes</title>
+<meta name="description" content="Real numbers and notes from a World of Warcraft: Forever playthrough, by a streamer who plays it live.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terp's Warband: World of Warcraft Forever notes">
+<meta property="og:description" content="Real numbers and notes from a World of Warcraft: Forever playthrough, by a streamer who plays it live.">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0b09;--panel:#1a1411;--panel2:#221a15;--line:#3b2e25;--fg:#eadfce;--muted:#a89a88;--gold:#f0b83c;--gold2:#b98418;--red:#b3201a;--red2:#d9423a;--reddim:#6f2d28;--grey:#8b7b68}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--fg);font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(1100px 520px at 50% 0,#2b1810 0%,rgba(15,11,9,0) 70%) no-repeat,var(--bg)}
+a{color:var(--gold)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{position:relative;background:#000 url(assets/hero.jpg) 70% 62%/cover no-repeat;border-bottom:2px solid var(--gold2)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,11,9,.97) 0%,rgba(15,11,9,.86) 36%,rgba(15,11,9,.35) 70%,rgba(15,11,9,.12) 100%)}
+.hero .wrap{position:relative;display:flex;align-items:center;gap:22px;padding-top:34px;padding-bottom:38px;min-height:290px}
+.logo{width:104px;height:104px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--gold2),0 8px 24px rgba(0,0,0,.6)}
+.brand{font-family:Cinzel,Georgia,"Times New Roman",serif;font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase;color:var(--gold2);text-decoration:none}
+h1,h2,h3,.num{font-family:Cinzel,Georgia,"Times New Roman",serif}
+h1{margin:6px 0 8px;font-size:clamp(30px,5.4vw,50px);line-height:1.08;font-weight:800;color:var(--gold);text-shadow:0 2px 0 #000,0 0 28px rgba(240,184,60,.25)}
+.sub{margin:0;max-width:34em;color:#d8cbb8;font-size:17px;text-shadow:0 1px 3px #000}
+.updated{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+main{padding:18px 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.tabs a{padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);text-decoration:none;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.tabs a:hover{border-color:var(--gold2)}
+.tabs a.on{background:linear-gradient(#c8281f,#8d1913);border-color:var(--gold2);color:#fff3da}
+h2{font-size:26px;font-weight:800;color:var(--gold);margin:42px 0 14px;letter-spacing:.02em}
+h3{font-size:16px;font-weight:700;color:var(--fg);margin:26px 0 8px;letter-spacing:.06em;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 6px}
+.tile{background:linear-gradient(#211813,#17110e);border:1px solid var(--line);border-top:2px solid var(--gold2);border-radius:6px;padding:14px 16px}
+.tile .num{display:block;font-size:30px;font-weight:800;color:var(--gold);line-height:1.15}
+.tile span{color:var(--muted);font-size:13px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 10px 6px}
+.chart svg{display:block;width:100%;height:auto}
+.grid{stroke:#34291f;stroke-width:1}
+.tick{fill:var(--muted);font:12px "Segoe UI",system-ui,sans-serif}
+.seg{stroke:var(--gold);stroke-width:3.2;fill:none;stroke-linecap:round}
+.seg.est{stroke-dasharray:1 8}
+.dot{fill:var(--gold);stroke:var(--bg);stroke-width:2.5}
+.note{fill:var(--fg);font:700 13px "Segoe UI",system-ui,sans-serif}
+.bar{fill:var(--red2)}
+.bar.avg{fill:var(--reddim)}
+.bar.now{fill:none;stroke:var(--red2);stroke-width:2;stroke-dasharray:4 3}
+.bar.xq{fill:var(--gold)}
+.bar.xk{fill:var(--red2)}
+.bar.xo{fill:var(--grey)}
+.bar:hover{opacity:.8}
+.legend{margin:8px 2px 0;color:var(--muted);font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 6px -1px 14px}
+.legend i:first-child{margin-left:0}
+.legend .k1{background:var(--red2)}.legend .k2{background:var(--reddim)}.legend .k3{border:2px dashed var(--red2)}
+.legend .kq{background:var(--gold)}.legend .kk{background:var(--red2)}.legend .ko{background:var(--grey)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-family:Cinzel,Georgia,serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--panel2);white-space:nowrap}
+table.tight th,table.tight td{padding:8px 9px}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#241a14}
+tbody th{white-space:nowrap;font-weight:700}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dim{color:var(--muted);font-weight:400}
+tr.band th,tr.band td{background:rgba(111,45,40,.14)}
+tr.now th,tr.now td{color:var(--muted)}
+details.earlier{margin-top:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 16px}
+details.earlier summary{cursor:pointer;padding:14px 0;font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--gold);font-size:18px}
+details.earlier[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+details.earlier h2{display:none}
+ul.how{padding-left:20px;margin:8px 0;color:#d8cbb8}
+ul.how li{margin:7px 0}
+.cta{margin:44px 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;border:1px solid var(--gold2);border-radius:8px;background:linear-gradient(90deg,#2a1510,#1a1411)}
+.cta b{display:block;font-family:Cinzel,Georgia,serif;font-size:20px;color:var(--gold)}
+.cta span{color:var(--muted);font-size:14px}
+.btn{display:inline-block;padding:11px 22px;border-radius:5px;border:1px solid var(--gold2);background:linear-gradient(#c8281f,#8d1913);color:#fff3da;text-decoration:none;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spacing:.06em;box-shadow:0 2px 0 #000}
+.btn:hover{background:linear-gradient(#dd3128,#a01d16)}
+.card{display:block;text-decoration:none;color:inherit;background:linear-gradient(#211813,#17110e);border:1px solid var(--line);border-left:3px solid var(--red2);border-radius:6px;padding:16px 20px;margin:0 0 14px}
+.card:hover{border-color:var(--gold2)}
+.card b{display:block;font-family:Cinzel,Georgia,serif;font-size:20px;color:var(--gold)}
+.card span{color:#d8cbb8}
+footer{margin:36px 0 40px;color:var(--muted);font-size:13px}
+@media (max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tabs a{white-space:nowrap}.tiles{grid-template-columns:repeat(2,1fr)}.hero .wrap{gap:14px}.logo{width:72px;height:72px}.sub{font-size:15px}table{font-size:14px}th,td{padding:8px 8px}thead th{font-size:11px;letter-spacing:.05em}.hide-s,.xs{display:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<img class="logo" src="assets/logo.png" alt="Terp's Warband shield">
+<div>
+<span class="brand">Terp's Warband &middot; WoW Forever</span>
+<h1>World of Warcraft Forever notes</h1>
+<p class="sub">How long each level really takes, class by class, from a playthrough I stream live.</p>
+<span class="updated">Updated Nov 27, 2026</span>
+</div>
+</div></div>
+<main class="wrap">
+<nav class="tabs" aria-label="Classes"><a href="index.html" class="on">Home</a><a href="shaman-level-log.html">Shaman</a><a href="druid-level-log.html">Druid</a></nav>
+<h2>Class against class</h2>
+<h3>Hours played to reach each level</h3>
+<div class="chart"><svg viewBox="0 0 900 320" role="img" aria-label="Chart: hours played to reach each level, one line per class"><line class="grid" x1="56" x2="882" y1="286.0" y2="286.0"/><text class="tick" x="48" y="290.0" text-anchor="end">0 h</text><line class="grid" x1="56" x2="882" y1="241.3" y2="241.3"/><text class="tick" x="48" y="245.3" text-anchor="end">25 h</text><line class="grid" x1="56" x2="882" y1="196.7" y2="196.7"/><text class="tick" x="48" y="200.7" text-anchor="end">50 h</text><line class="grid" x1="56" x2="882" y1="152.0" y2="152.0"/><text class="tick" x="48" y="156.0" text-anchor="end">75 h</text><line class="grid" x1="56" x2="882" y1="107.3" y2="107.3"/><text class="tick" x="48" y="111.3" text-anchor="end">100 h</text><line class="grid" x1="56" x2="882" y1="62.7" y2="62.7"/><text class="tick" x="48" y="66.7" text-anchor="end">125 h</text><line class="grid" x1="56" x2="882" y1="18.0" y2="18.0"/><text class="tick" x="48" y="22.0" text-anchor="end">150 h</text><text class="tick" x="56.0" y="310" text-anchor="middle">1</text><text class="tick" x="182.0" y="310" text-anchor="middle">10</text><text class="tick" x="322.0" y="310" text-anchor="middle">20</text><text class="tick" x="462.0" y="310" text-anchor="middle">30</text><text class="tick" x="602.0" y="310" text-anchor="middle">40</text><text class="tick" x="742.0" y="310" text-anchor="middle">50</text><text class="tick" x="882.0" y="310" text-anchor="middle">60</text><text class="tick" x="882" y="294" text-anchor="end">Level</text><path class="seg est" style="stroke:#3B8FE8" d="M56.0,286.0 L336.0,250.6"/><path class="seg" style="stroke:#3B8FE8" d="M336.0,250.6 L350.0,244.1"/><path class="seg" style="stroke:#3B8FE8" d="M350.0,244.1 L364.0,243.0"/><path class="seg" style="stroke:#3B8FE8" d="M364.0,243.0 L378.0,237.4"/><path class="seg" style="stroke:#3B8FE8" d="M378.0,237.4 L392.0,234.0"/><path class="seg" style="stroke:#3B8FE8" d="M392.0,234.0 L406.0,230.8"/><path class="seg" style="stroke:#3B8FE8" d="M406.0,230.8 L420.0,226.3"/><path class="seg" style="stroke:#3B8FE8" d="M420.0,226.3 L434.0,220.5"/><path class="seg" style="stroke:#3B8FE8" d="M434.0,220.5 L448.0,217.1"/><path class="seg" style="stroke:#3B8FE8" d="M448.0,217.1 L462.0,211.3"/><path class="seg" style="stroke:#3B8FE8" d="M462.0,211.3 L476.0,204.7"/><path class="seg" style="stroke:#3B8FE8" d="M476.0,204.7 L490.0,201.8"/><path class="seg est" style="stroke:#3B8FE8" d="M490.0,201.8 L770.0,59.8"/><path class="seg" style="stroke:#3B8FE8" d="M770.0,59.8 L770.0,57.4"/><circle class="dot" style="fill:#3B8FE8" cx="770.0" cy="57.4" r="5"><title>Shaman: level 52 after 128.0 h</title></circle><path class="seg" style="stroke:#FF7D0A" d="M56.0,286.0 L70.0,285.8"/><path class="seg" style="stroke:#FF7D0A" d="M70.0,285.8 L84.0,285.6"/><path class="seg" style="stroke:#FF7D0A" d="M84.0,285.6 L98.0,285.4"/><path class="seg" style="stroke:#FF7D0A" d="M98.0,285.4 L112.0,284.9"/><path class="seg" style="stroke:#FF7D0A" d="M112.0,284.9 L126.0,284.8"/><circle class="dot" style="fill:#FF7D0A" cx="126.0" cy="284.8" r="5"><title>Druid: level 6 after 0.7 h</title></circle></svg></div>
+<p class="legend"><i style="background:#3B8FE8"></i>Shaman<i style="background:#FF7D0A"></i>Druid</p>
+<p class="legend">Dotted stretches are averages across levels that were not timed one by one.</p>
+<h2>Pick a class</h2>
+<a class="card" href="shaman-level-log.html"><b>Troll Shaman level log</b><span>Level 52 after 128.0 h played, about 2.5 h per level.</span></a>
+<a class="card" href="druid-level-log.html"><b>Tauren Druid level log</b><span>Level 6 after 0.7 h played, about 0.1 h per level.</span></a>
+<div class="cta"><div><b>Watch the climb live</b><span>Tuesday 7 pm, Thursday and Friday 6 pm Eastern</span></div><a class="btn" href="https://www.twitch.tv/terproerg">Watch on Twitch</a></div>
+<footer>Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.</footer>
+</main>
+</body>
+</html>
