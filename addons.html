@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WoW Forever addons: Terp Bar and Terp Graphics | Terp's Warband</title>
+<meta name="description" content="Free World of Warcraft: Forever addons made for a live stream: Terp Bar and Terp Graphics. Download and install notes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WoW Forever addons: Terp Bar and Terp Graphics | Terp's Warband">
+<meta property="og:description" content="Free World of Warcraft: Forever addons made for a live stream: Terp Bar and Terp Graphics. Download and install notes.">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0b09;--panel:#1a1411;--panel2:#221a15;--line:#3b2e25;--fg:#eadfce;--muted:#a89a88;--gold:#f0b83c;--gold2:#b98418;--red:#b3201a;--red2:#d9423a;--reddim:#6f2d28;--grey:#8b7b68}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--fg);font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:radial-gradient(1100px 520px at 50% 0,#2b1810 0%,rgba(15,11,9,0) 70%) no-repeat,var(--bg)}
+a{color:var(--gold)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{position:relative;background:#000 url(assets/hero.jpg) 70% 62%/cover no-repeat;border-bottom:2px solid var(--gold2)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,11,9,.97) 0%,rgba(15,11,9,.86) 36%,rgba(15,11,9,.35) 70%,rgba(15,11,9,.12) 100%)}
+.hero .wrap{position:relative;display:flex;align-items:center;gap:22px;padding-top:34px;padding-bottom:38px;min-height:290px}
+.logo{width:104px;height:104px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--gold2),0 8px 24px rgba(0,0,0,.6)}
+.brand{font-family:Cinzel,Georgia,"Times New Roman",serif;font-weight:800;letter-spacing:.14em;font-size:13px;text-transform:uppercase;color:var(--gold2);text-decoration:none}
+h1,h2,h3,.num{font-family:Cinzel,Georgia,"Times New Roman",serif}
+h1{margin:6px 0 8px;font-size:clamp(30px,5.4vw,50px);line-height:1.08;font-weight:800;color:var(--gold);text-shadow:0 2px 0 #000,0 0 28px rgba(240,184,60,.25)}
+.sub{margin:0;max-width:34em;color:#d8cbb8;font-size:17px;text-shadow:0 1px 3px #000}
+.updated{display:block;margin-top:10px;color:var(--muted);font-size:13px}
+main{padding:18px 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.tabs a{padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);text-decoration:none;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.tabs a:hover{border-color:var(--gold2)}
+.tabs a.on{background:linear-gradient(#c8281f,#8d1913);border-color:var(--gold2);color:#fff3da}
+h2{font-size:26px;font-weight:800;color:var(--gold);margin:42px 0 14px;letter-spacing:.02em}
+h3{font-size:16px;font-weight:700;color:var(--fg);margin:26px 0 8px;letter-spacing:.06em;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 6px}
+.tile{background:linear-gradient(#211813,#17110e);border:1px solid var(--line);border-top:2px solid var(--gold2);border-radius:6px;padding:14px 16px}
+.tile .num{display:block;font-size:30px;font-weight:800;color:var(--gold);line-height:1.15}
+.tile span{color:var(--muted);font-size:13px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 10px 6px}
+.chart svg{display:block;width:100%;height:auto}
+.grid{stroke:#34291f;stroke-width:1}
+.tick{fill:var(--muted);font:12px "Segoe UI",system-ui,sans-serif}
+.seg{stroke:var(--gold);stroke-width:3.2;fill:none;stroke-linecap:round}
+.seg.est{stroke-dasharray:1 8}
+.dot{fill:var(--gold);stroke:var(--bg);stroke-width:2.5}
+.note{fill:var(--fg);font:700 13px "Segoe UI",system-ui,sans-serif}
+.bar{fill:var(--red2)}
+.bar.avg{fill:var(--reddim)}
+.bar.now{fill:none;stroke:var(--red2);stroke-width:2;stroke-dasharray:4 3}
+.bar.xq{fill:var(--gold)}
+.bar.xk{fill:var(--red2)}
+.bar.xo{fill:var(--grey)}
+.bar:hover{opacity:.8}
+.legend{margin:8px 2px 0;color:var(--muted);font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 6px -1px 14px}
+.legend i:first-child{margin-left:0}
+.legend .k1{background:var(--red2)}.legend .k2{background:var(--reddim)}.legend .k3{border:2px dashed var(--red2)}
+.legend .kq{background:var(--gold)}.legend .kk{background:var(--red2)}.legend .ko{background:var(--grey)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{font-family:Cinzel,Georgia,serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:var(--panel2);white-space:nowrap}
+table.tight th,table.tight td{padding:8px 9px}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#241a14}
+tbody th{white-space:nowrap;font-weight:700}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dim{color:var(--muted);font-weight:400}
+tr.band th,tr.band td{background:rgba(111,45,40,.14)}
+tr.now th,tr.now td{color:var(--muted)}
+details.earlier{margin-top:34px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 16px}
+details.earlier summary{cursor:pointer;padding:14px 0;font-family:Cinzel,Georgia,serif;font-weight:800;color:var(--gold);font-size:18px}
+details.earlier[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+details.earlier h2{display:none}
+ul.how{padding-left:20px;margin:8px 0;color:#d8cbb8}
+ul.how li{margin:7px 0}
+.cta{margin:44px 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 22px;border:1px solid var(--gold2);border-radius:8px;background:linear-gradient(90deg,#2a1510,#1a1411)}
+.cta b{display:block;font-family:Cinzel,Georgia,serif;font-size:20px;color:var(--gold)}
+.cta span{color:var(--muted);font-size:14px}
+.btn{display:inline-block;padding:11px 22px;border-radius:5px;border:1px solid var(--gold2);background:linear-gradient(#c8281f,#8d1913);color:#fff3da;text-decoration:none;font-family:Cinzel,Georgia,serif;font-weight:800;letter-spacing:.06em;box-shadow:0 2px 0 #000}
+.btn:hover{background:linear-gradient(#dd3128,#a01d16)}
+.card{display:block;text-decoration:none;color:inherit;background:linear-gradient(#211813,#17110e);border:1px solid var(--line);border-left:3px solid var(--red2);border-radius:6px;padding:16px 20px;margin:0 0 14px}
+.card:hover{border-color:var(--gold2)}
+.card b{display:block;font-family:Cinzel,Georgia,serif;font-size:20px;color:var(--gold)}
+.card span{color:#d8cbb8}
+.addon{background:linear-gradient(#211813,#17110e);border:1px solid var(--line);border-top:2px solid var(--gold2);border-radius:8px;padding:6px 22px 22px;margin:0 0 22px}
+.addon h2{margin:18px 0 6px}
+.addon .ver{font:400 14px "Segoe UI",system-ui,sans-serif;color:var(--muted);letter-spacing:0;margin-left:10px}
+.tag{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid var(--gold2);border-radius:999px;font:700 12px "Segoe UI",system-ui,sans-serif;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.addon p{margin:6px 0 12px;color:#d8cbb8}
+.sample{overflow-x:auto;white-space:pre;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:4px;padding:7px 12px;color:#fff;font:14px "Segoe UI",system-ui,sans-serif;margin:0 0 12px}
+.addon code{font:14px Consolas,"Courier New",monospace;color:var(--gold);white-space:pre-wrap}
+.get{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:16px 0 4px}
+.get span{color:var(--muted);font-size:14px}
+ol.how{padding-left:22px;margin:8px 0;color:#d8cbb8}
+ol.how li{margin:7px 0}
+footer{margin:36px 0 40px;color:var(--muted);font-size:13px}
+@media (max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.tabs a{white-space:nowrap}.tiles{grid-template-columns:repeat(2,1fr)}.hero .wrap{gap:14px}.logo{width:72px;height:72px}.sub{font-size:15px}table{font-size:14px}th,td{padding:8px 8px}thead th{font-size:11px;letter-spacing:.05em}.hide-s,.xs{display:none}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<img class="logo" src="assets/logo.png" alt="Terp's Warband shield">
+<div>
+<a class="brand" href="index.html">Terp's Warband &middot; WoW Forever</a>
+<h1>WoW Forever addons</h1>
+<p class="sub">The small addons I wrote for my own stream, free to use.</p>
+<span class="updated">Updated Nov 28, 2026</span>
+</div>
+</div></div>
+<main class="wrap">
+<nav class="tabs" aria-label="Pages"><a href="index.html">Home</a><a href="shaman-level-log.html">Shaman</a><a href="druid-level-log.html">Druid</a><a href="addons.html" class="on">Addons</a></nav>
+<h2>Addons I made for the stream</h2>
+<p class="legend">Small, free addons for World of Warcraft: Forever. I use both of them live.</p>
+<section class="addon" id="terp-bar">
+<h2>Terp Bar<span class="ver">version 1.4</span></h2>
+<p>One quiet line of text: where you are, level, time to level, bags, durability and gold. It also writes down how long each level takes.</p>
+<div class="sample">Loc: Feralas Gordunni Outpost (75, 28)    Level 52    Time To Level: 36m    Bags 43/76    Durability 81%    67g 50s</div>
+<ul class="how"><li>No panels, no menus, no setup. It costs almost nothing to run.</li><li>On every level-up it records your total time played, plus quests, deaths, kills, where your XP came from, rested bonus, time AFK, grouped and in dungeons, and your gold.</li><li>The level-time pages on this site are built from that record.</li><li>English game client only for now. Nothing is sent anywhere.</li></ul>
+<h3>Commands</h3><div class="tablewrap"><table><tbody><tr><td><code>/tb</code></td><td>hide or show the bar</td></tr><tr><td><code>/tb help</code></td><td>list every command</td></tr><tr><td><code>/tb -   /tb +   /tb size 50</code></td><td>change the size</td></tr><tr><td><code>/tb top   /tb bottom   /tb left   /tb center   /tb right</code></td><td>move it</td></tr><tr><td><code>/tb loc   /tb level   /tb ttl   /tb bags   /tb durability   /tb gold</code></td><td>turn one piece off or on</td></tr><tr><td><code>/tb log</code></td><td>list recorded level-ups</td></tr></tbody></table></div>
+<div class="get"><a class="btn" href="downloads/TerpBar-1.4.zip" download>Download Terp Bar 1.4</a><span>Also coming to CurseForge.</span></div>
+</section>
+<section class="addon" id="terp-graphics">
+<h2>Terp Graphics<span class="ver">version 1.1</span><span class="tag">Beta</span></h2>
+<p>For streamers: one small button that lowers the game&#x27;s render scale a step at a time when your frame rate drops, and brings it back when there is room.</p>
+<ul class="how"><li>Three modes on one button: Stream, Max and Off.</li><li>It changes one game setting, Render Scale, and nothing else. Every change is a small 5% step, never during a loading screen or in combat.</li><li>Beta: it is new and has had little testing outside my own PC.</li><li>Turn on the game&#x27;s Max Foreground FPS limit so it knows what your frame rate should be.</li></ul>
+<h3>Commands</h3><div class="tablewrap"><table><tbody><tr><td><code>/tg stream   /tg max   /tg off</code></td><td>switch mode</td></tr><tr><td><code>/tg cap 75</code></td><td>the sharpest level allowed while streaming (60 to 100)</td></tr><tr><td><code>/tg status</code></td><td>show the mode, render scale and frame rate</td></tr><tr><td><code>/tg hide   /tg show</code></td><td>hide or show the button</td></tr></tbody></table></div>
+<div class="get"><a class="btn" href="downloads/TerpGraphics-1.1.zip" download>Download Terp Graphics 1.1</a><span>Also coming to CurseForge.</span></div>
+</section>
+<h2>How to install</h2><ol class="how"><li>Download the zip file and open it.</li><li>Copy the folder inside it (for example <code>TerpBar</code>) into your game's addon folder: <code>World of Warcraft\_forever_\Interface\AddOns</code></li><li>Start the game again. On the character list, open AddOns and check that it is ticked.</li></ol>
+<div class="cta"><div><b>Watch the climb live</b><span>Tuesday 7 pm, Thursday and Friday 6 pm Eastern</span></div><a class="btn" href="https://www.twitch.tv/terproerg">Watch on Twitch</a></div>
+<footer>Not affiliated with Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.</footer>
+</main>
+</body>
+</html>
